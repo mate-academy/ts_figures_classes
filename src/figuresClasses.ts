@@ -29,13 +29,15 @@ export class Triangle implements Figure {
     this.color = color;
 
     if (this.a <= 0 || this.b <= 0 || this.c <= 0) {
-      throw new Error('Invalid dimensions');
+      throw new Error('Each side must be greater than 0');
     }
 
     const longest = Math.max(this.a, this.b, this.c);
 
     if (longest >= this.a + this.b + this.c - longest) {
-      throw new Error('Invalid triangle dimensions');
+      throw new Error(
+        'The longest side must be smaller than the sum of the other two sides',
+      );
     }
   }
 
@@ -63,7 +65,7 @@ export class Circle implements Figure {
     this.radius = radius;
 
     if (this.radius <= 0) {
-      throw new Error('Invalid radius');
+      throw new Error('Circle radius must be greater than 0');
     }
   }
 
@@ -88,7 +90,7 @@ export class Rectangle implements Figure {
     this.color = color;
 
     if (this.width <= 0 || this.height <= 0) {
-      throw new Error('Invalid dimensions');
+      throw new Error('Rectangle dimensions must be greater than 0');
     }
   }
 
