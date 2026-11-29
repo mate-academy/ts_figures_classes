@@ -21,7 +21,9 @@ export class Triangle implements Figure {
     }
 
     if (Math.max(a, b, c) >= a + b + c - Math.max(a, b, c)) {
-      throw new Error('Invalid triangle sides');
+      throw new Error(
+        'The longest side must be shorter than the sum of the other two sides',
+      );
     }
   }
 
