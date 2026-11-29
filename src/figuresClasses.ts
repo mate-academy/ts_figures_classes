@@ -12,9 +12,9 @@ export class Triangle implements Figure {
 
   constructor(
     public color: Color,
-    private a = 0,
-    private b = 0,
-    private c = 0,
+    private a: number,
+    private b: number,
+    private c: number,
   ) {
     if (a <= 0 || b <= 0 || c <= 0) {
       throw new Error('Triangle sides must be greater than 0');
