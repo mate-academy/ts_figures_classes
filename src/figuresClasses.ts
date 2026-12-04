@@ -37,7 +37,7 @@ export class Circle implements Figure {
     public radius: number,
   ) {
     if (radius <= 0) {
-      throw new Error('Radius is incorrect');
+      throw new Error('Radius must be grater than zero!');
     }
   }
 
@@ -55,7 +55,7 @@ export class Rectangle implements Figure {
     public height: number,
   ) {
     if (width <= 0 || height <= 0) {
-      throw new Error('Dimesions are incorrect');
+      throw new Error('Width and height must be greater than zero!');
     }
   }
 
