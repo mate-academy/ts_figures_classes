@@ -2,18 +2,19 @@ export type Shape = 'triangle' | 'circle' | 'rectangle';
 export type Color = 'red' | 'green' | 'blue';
 
 export interface Figure {
-  shape: Shape;
+  readonly shape: Shape;
   color: Color;
   getArea(): number;
 }
 
 export class Triangle implements Figure {
+  readonly shape: Shape = 'triangle';
+
   constructor(
     public color: Color,
     public a: number,
     public b: number,
     public c: number,
-    public shape: Shape = 'triangle',
   ) {
     if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a) {
       throw new Error('Triangle with such sides does not exist');
@@ -29,10 +30,11 @@ export class Triangle implements Figure {
 }
 
 export class Circle implements Figure {
+  readonly shape: Shape = 'circle';
+
   constructor(
     public color: Color,
     public radius: number,
-    public shape: Shape = 'circle',
   ) {
     if (radius <= 0) {
       throw new Error('Radius is incorrect');
@@ -45,11 +47,12 @@ export class Circle implements Figure {
 }
 
 export class Rectangle implements Figure {
+  readonly shape: Shape = 'rectangle';
+
   constructor(
     public color: Color,
     public width: number,
     public height: number,
-    public shape: Shape = 'rectangle',
   ) {
     if (width <= 0 || height <= 0) {
       throw new Error('Dimesions are incorrect');
@@ -57,7 +60,7 @@ export class Rectangle implements Figure {
   }
 
   getArea(): number {
-    return this.width * this.height;
+    return Math.floor(this.width * this.height * 100) / 100;
   }
 }
 
