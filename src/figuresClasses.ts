@@ -1,7 +1,7 @@
 enum Shape {
-  triangle = 'triangle',
-  circle = 'circle',
-  rectangle = 'rectangle',
+  Triangle = 'triangle',
+  Circle = 'circle',
+  Rectangle = 'rectangle',
 }
 
 type Color = 'red' | 'green' | 'blue';
@@ -26,7 +26,7 @@ export class Triangle implements Figure {
     public a: number,
     public b: number,
     public c: number,
-    readonly shape: Shape = Shape.triangle,
+    readonly shape: Shape = Shape.Triangle,
   ) {
     checkNegativeValues(this.a, this.b, this.c);
 
@@ -61,7 +61,7 @@ export class Circle implements Figure {
   constructor(
     public color: Color,
     public radius: number,
-    readonly shape: Shape = Shape.circle,
+    readonly shape: Shape = Shape.Circle,
   ) {
     checkNegativeValues(this.radius);
   }
@@ -76,13 +76,13 @@ export class Rectangle implements Figure {
     public color: Color,
     public width: number,
     public height: number,
-    readonly shape: Shape = Shape.rectangle,
+    readonly shape: Shape = Shape.Rectangle,
   ) {
     checkNegativeValues(this.width, this.height);
   }
 
   getArea(): number {
-    return Number(Math.floor(this.width * this.height).toFixed(2));
+    return Math.floor(this.width * this.height * 100) / 100;
   }
 }
 
