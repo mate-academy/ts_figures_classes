@@ -1,12 +1,5 @@
-type Shape =
-  'triangle'
-  | 'circle'
-  | 'rectangle';
-
-type Color =
-  'red'
-  | 'green'
-  | 'blue';
+export type Shape = 'triangle' | 'circle' | 'rectangle';
+export type Color = 'red' | 'green' | 'blue';
 
 export interface Figure {
   shape: Shape;
@@ -16,6 +9,7 @@ export interface Figure {
 
 export class Triangle implements Figure {
   shape: Shape = 'triangle';
+
   constructor(
     public color: Color,
     private a: number,
@@ -41,12 +35,13 @@ export class Triangle implements Figure {
 
 export class Circle implements Figure {
   shape: Shape = 'circle';
+
   constructor(
     public color: Color,
     private radius: number,
   ) {
     if (radius <= 0) {
-      throw new Error('Sides must be positive');
+      throw new Error('Radius must be positive');
     }
   }
 
@@ -59,13 +54,14 @@ export class Circle implements Figure {
 
 export class Rectangle implements Figure {
   shape: Shape = 'rectangle';
+
   constructor(
     public color: Color,
     private width: number,
     private height: number,
   ) {
     if (width <= 0 || height <= 0) {
-      throw new Error('Sides must be positive');
+      throw new Error('Width and height must be positive');
     }
   }
 
