@@ -1,5 +1,5 @@
 export interface Figure {
-  color: string;
+  color: 'red' | 'green' | 'blue';
   a?: number;
   b?: number;
   c?: number;
@@ -12,7 +12,7 @@ export interface Figure {
 
 export class Triangle implements Figure {
   constructor(
-    public color: string,
+    public color: 'red' | 'green' | 'blue',
     public a: number,
     public b: number,
     public c: number,
@@ -37,13 +37,15 @@ export class Triangle implements Figure {
   getArea(): number {
     const s = (this.a + this.b + this.c) / 2;
 
-    return Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c));
+    return Math.floor(
+      Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c)) * 100,
+    ) / 100;
   }
 }
 
 export class Circle implements Figure {
   constructor(
-    public color: string,
+    public color: 'red' | 'green' | 'blue',
     public radius: number,
     public shape: 'circle' = 'circle',
   ) {
@@ -59,21 +61,21 @@ export class Circle implements Figure {
 
 export class Rectangle implements Figure {
   constructor(
-    public color: string,
+    public color: 'red' | 'green' | 'blue',
     public width: number,
     public height: number,
     public shape: 'rectangle' = 'rectangle',
   ) {
     if (this.width <= 0 || this.height <= 0) {
-      throw new Error('Triangle sides must be positive numbers.');
+      throw new Error('Rectangle dimensions must be positive numbers.');
     }
   }
 
   getArea(): number {
-    return this.width * this.height;
+    return Math.floor(this.width * this.height * 100) / 100;
   }
 }
 
 export function getInfo(figure: Figure): string {
-  return `A ${figure.color} ${figure.shape} - ${Math.round(figure.getArea() * 100) / 100}`;
+  return `A ${figure.color} ${figure.shape} - ${Math.floor(figure.getArea() * 100) / 100}`;
 }
