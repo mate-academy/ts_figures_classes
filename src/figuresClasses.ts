@@ -6,8 +6,15 @@ export interface Figure {
   radius?: number;
   width?: number;
   height?: number;
-  shape: 'triangle' | `circle` | `rectangle`;
+  shape: 'triangle' | 'circle' | 'rectangle';
   getArea(): number;
+}
+
+function roundDownToHundredths(value: number): number {
+  const scaledValue = value * 100;
+  const precisionAdjustment = Number.EPSILON * Math.abs(scaledValue);
+
+  return Math.floor(scaledValue + precisionAdjustment) / 100;
 }
 
 export class Triangle implements Figure {
@@ -37,9 +44,9 @@ export class Triangle implements Figure {
   getArea(): number {
     const s = (this.a + this.b + this.c) / 2;
 
-    return Math.floor(
-      Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c)) * 100,
-    ) / 100;
+    return roundDownToHundredths(
+      Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c)),
+    );
   }
 }
 
@@ -55,7 +62,7 @@ export class Circle implements Figure {
   }
 
   getArea(): number {
-    return Math.floor(Math.PI * this.radius * this.radius * 100) / 100;
+    return roundDownToHundredths(Math.PI * this.radius * this.radius);
   }
 }
 
@@ -72,10 +79,10 @@ export class Rectangle implements Figure {
   }
 
   getArea(): number {
-    return Math.floor(this.width * this.height * 100) / 100;
+    return roundDownToHundredths(this.width * this.height);
   }
 }
 
 export function getInfo(figure: Figure): string {
-  return `A ${figure.color} ${figure.shape} - ${Math.floor(figure.getArea() * 100) / 100}`;
+  return `A ${figure.color} ${figure.shape} - ${roundDownToHundredths(figure.getArea())}`;
 }
