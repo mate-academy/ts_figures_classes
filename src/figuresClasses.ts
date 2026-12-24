@@ -1,14 +1,20 @@
+type Colors = 'red' | 'green' | 'blue';
+enum Shapes {
+  triangle = 'triangle',
+  circle = 'circle',
+  rectangle = 'rectangle',
+}
 export interface Figure {
-  shape: string;
-  color: string;
+  shape: Shapes;
+  color: Colors;
   getArea(): number;
 }
 
 export class Triangle implements Figure {
-  shape = 'triangle';
+  shape: Shapes = Shapes.triangle;
 
   constructor(
-    public color: string,
+    public color: Colors,
     public a: number,
     public b: number,
     public c: number,
@@ -24,50 +30,47 @@ export class Triangle implements Figure {
 
   getArea(): number {
     const s = (this.a + this.b + this.c) / 2;
+    const area = Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c));
 
-    return +Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c)).toFixed(
-      2,
-    );
+    return Math.floor(area * 100) / 100;
   }
 }
 
 export class Circle implements Figure {
-  shape = 'circle';
+  shape: Shapes = Shapes.circle;
 
   constructor(
-    public color: string,
-    public a: number,
+    public color: Colors,
+    public radius: number,
   ) {
-    if (a <= 0) {
+    if (radius <= 0) {
       throw new Error('length has to be more than 0');
     }
   }
 
   getArea(): number {
-    return Math.floor(Math.PI * this.a ** 2 * 100) / 100;
+    return Math.floor(Math.PI * this.radius ** 2 * 100) / 100;
   }
 }
 
 export class Rectangle implements Figure {
-  shape = 'rectangle';
+  shape: Shapes = Shapes.rectangle;
 
   constructor(
-    public color: string,
-    public a: number,
-    public b: number,
+    public color: Colors,
+    public width: number,
+    public height: number,
   ) {
-    if (a <= 0 || b <= 0) {
+    if (width <= 0 || height <= 0) {
       throw new Error('length has to be more than 0');
     }
   }
 
   getArea(): number {
-    return this.a * this.b;
+    return this.width * this.height;
   }
 }
 
 export function getInfo(figure: Figure): string {
-  const area = figure.getArea();
-
-  return `A ${figure.color} ${figure.shape} - ${area}`;
+  return `A ${figure.color} ${figure.shape} - ${figure.getArea()}`;
 }
