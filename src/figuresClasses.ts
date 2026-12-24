@@ -1,8 +1,8 @@
 type Colors = 'red' | 'green' | 'blue';
 enum Shapes {
-  triangle = 'triangle',
-  circle = 'circle',
-  rectangle = 'rectangle',
+  Triangle = 'triangle',
+  Circle = 'circle',
+  Rectangle = 'rectangle',
 }
 export interface Figure {
   shape: Shapes;
@@ -11,7 +11,7 @@ export interface Figure {
 }
 
 export class Triangle implements Figure {
-  shape: Shapes = Shapes.triangle;
+  shape: Shapes = Shapes.Triangle;
 
   constructor(
     public color: Colors,
@@ -20,11 +20,13 @@ export class Triangle implements Figure {
     public c: number,
   ) {
     if (a <= 0 || b <= 0 || c <= 0) {
-      throw new Error('length has to be more than 0');
+      throw new Error('sides of a triangle has to be more than 0');
     }
 
     if (a >= b + c || b >= a + c || c >= a + b) {
-      throw new Error('longest side of tringle >= then two others');
+      throw new Error(
+        'longest side of a tringle has to be less then sum of two others',
+      );
     }
   }
 
@@ -37,24 +39,26 @@ export class Triangle implements Figure {
 }
 
 export class Circle implements Figure {
-  shape: Shapes = Shapes.circle;
+  shape: Shapes = Shapes.Circle;
 
   constructor(
     public color: Colors,
     public radius: number,
   ) {
     if (radius <= 0) {
-      throw new Error('length has to be more than 0');
+      throw new Error('radius of a circle has to be more than 0');
     }
   }
 
   getArea(): number {
-    return Math.floor(Math.PI * this.radius ** 2 * 100) / 100;
+    const area = Math.PI * this.radius ** 2;
+
+    return Math.floor(area * 100) / 100;
   }
 }
 
 export class Rectangle implements Figure {
-  shape: Shapes = Shapes.rectangle;
+  shape: Shapes = Shapes.Rectangle;
 
   constructor(
     public color: Colors,
@@ -62,12 +66,14 @@ export class Rectangle implements Figure {
     public height: number,
   ) {
     if (width <= 0 || height <= 0) {
-      throw new Error('length has to be more than 0');
+      throw new Error('width and height of a rectangle has to be more than 0');
     }
   }
 
   getArea(): number {
-    return this.width * this.height;
+    const area = this.width * this.height;
+
+    return Math.floor(area * 100) / 100;
   }
 }
 
