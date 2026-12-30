@@ -19,8 +19,10 @@ export class Triangle implements Figure {
     public b: number,
     public c: number,
   ) {
-    if (a < 0 || b < 0 || c < 0) {
-      throw new Error('Cannot create a triangle with negative side lengths!');
+    if (a <= 0 || b <= 0 || c <= 0) {
+      throw new Error(
+        'Cannot create a triangle with non-positive side lengths!',
+      );
     }
 
     const longestSide = Math.max(a, b, c);
@@ -37,7 +39,7 @@ export class Triangle implements Figure {
     const p = 0.5 * (this.a + this.b + this.c);
 
     return (
-      Math.round(
+      Math.floor(
         Math.sqrt(p * (p - this.a) * (p - this.b) * (p - this.c)) * 100,
       ) / 100
     );
@@ -49,8 +51,10 @@ export class Circle implements Figure {
     public color: Color,
     public radius: number,
   ) {
-    if (radius < 0) {
-      throw new Error('Cannot create a circle with negative radius lengths!');
+    if (radius <= 0) {
+      throw new Error(
+        'Cannot create a circle with non-positive radius lengths!',
+      );
     }
   }
 
@@ -67,8 +71,10 @@ export class Rectangle implements Figure {
     public width: number,
     public height: number,
   ) {
-    if (width < 0 || height < 0) {
-      throw new Error('Cannot create a rectangle with negative sides lengths!');
+    if (width <= 0 || height <= 0) {
+      throw new Error(
+        'Cannot create a rectangle with non-positive sides lengths!',
+      );
     }
   }
 
