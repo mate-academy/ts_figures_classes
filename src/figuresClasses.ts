@@ -7,15 +7,22 @@ export interface Figure {
   getArea(): number;
 }
 
+/**
+ * Rounds a positive number down to hundredths.
+ *
+ * Two parsed operands and one multiplication can each be off by at most half
+ * an epsilon, so 0.7 * 0.7 gives 0.48999999999999994 instead of 0.49. Only
+ * a gap of that size is treated as an error, any bigger gap is rounded down.
+ */
 function roundDown(value: number): number {
   const precision = 100;
-  const scaled = value * precision;
-  const nearest = Math.round(scaled);
-  // 0.29 * 100 is 28.999999999999996, so an exact hundredth is detected first
-  const tolerance = Math.max(1, Math.abs(scaled)) * Number.EPSILON * 10;
-  const isExactHundredth = Math.abs(scaled - nearest) <= tolerance;
+  const hundredths = Math.round(value * precision);
+  const nearest = hundredths / precision;
+  const representationError = value * Number.EPSILON * 1.5;
 
-  return (isExactHundredth ? nearest : Math.floor(scaled)) / precision;
+  return nearest - value <= representationError
+    ? nearest
+    : (hundredths - 1) / precision;
 }
 
 export class Triangle implements Figure {
