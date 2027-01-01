@@ -9,8 +9,13 @@ export interface Figure {
 
 function roundDown(value: number): number {
   const precision = 100;
+  const scaled = value * precision;
+  const nearest = Math.round(scaled);
+  // 0.29 * 100 is 28.999999999999996, so an exact hundredth is detected first
+  const tolerance = Math.max(1, Math.abs(scaled)) * Number.EPSILON * 10;
+  const isExactHundredth = Math.abs(scaled - nearest) <= tolerance;
 
-  return Math.floor(value * precision) / precision;
+  return (isExactHundredth ? nearest : Math.floor(scaled)) / precision;
 }
 
 export class Triangle implements Figure {
